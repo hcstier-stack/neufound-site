@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Hans Stier">
+<meta name="robots" content="noindex">
+<meta name="description" content="Video-Call mit Neufound anfragen: 30 Minuten, Thema wählen, bis zu drei Wunschtermine aus den nächsten zehn Werktagen.">
+<title>Video-Call anfragen – Neufound</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-seite="termin">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Neufound, zur Startseite">
+      <svg viewBox="20 28 110 84" aria-hidden="true" focusable="false">
+        <defs><clipPath id="nf-lens1"><circle cx="90" cy="70" r="38"/></clipPath></defs>
+        <circle cx="62" cy="70" r="38" fill="none" stroke="#1F2A37" stroke-width="5"/>
+        <circle cx="90" cy="70" r="38" fill="none" stroke="#1F2A37" stroke-width="5"/>
+        <circle cx="62" cy="70" r="38" fill="#B8672E" clip-path="url(#nf-lens1)"/>
+      </svg>
+      <span>
+        <span class="wm"><span class="neu">neu</span><span class="found">found</span></span>
+        <span class="desc">AI-Team · KI-Lehre</span>
+      </span>
+    </a>
+    <nav class="haupt" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="produkt.html">Produkt</a></li>
+        <li><a href="lehre.html">Lehre</a></li>
+        <li><a href="termin.html" aria-current="page">Termin</a></li>
+        <li><a href="produkt.html#preise">Preise</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <details class="menue">
+      <summary aria-label="Menü">Menü</summary>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="produkt.html">Produkt</a></li>
+        <li><a href="lehre.html">Lehre</a></li>
+        <li><a href="termin.html" aria-current="page">Termin</a></li>
+        <li><a href="produkt.html#preise">Preise</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+<main id="inhalt">
+
+<section class="hero sub1" id="top" style="padding-bottom:24px">
+  <div class="wrap">
+    <p class="eyebrow">Video-Call · 30 Minuten</p>
+    <h1>Termin anfragen.</h1>
+    <p class="body">Wählen Sie Thema und bis zu drei Wunschtermine. Wir bestätigen einen davon und senden Ihnen binnen eines Werktags die Einladung mit dem Link zum Video-Call.</p>
+  </div>
+</section>
+
+<section style="border-top:0;padding-top:24px">
+  <div class="wrap">
+    <div id="meldung" class="meldung" role="alert" tabindex="-1" hidden></div>
+    <form class="f" id="form" novalidate style="max-width:none">
+      <div class="termin-raster">
+      <div>
+      <fieldset>
+        <legend><span class="n">1</span> Thema</legend>
+        <div class="wahl" role="radiogroup" aria-labelledby="thema-l" data-fokus="thema">
+          <span class="sr" id="thema-l">Thema des Gesprächs</span>
+          <label><input type="radio" name="thema" value="produkt" aria-describedby="e-thema"><b>Produkt</b><span>Neufound für Ihren Betrieb: Einsatz, Anbindung, Preise.</span></label>
+          <label><input type="radio" name="thema" value="lehre" aria-describedby="e-thema"><b>Lehre</b><span>Training, Seminar, Lehrauftrag oder Vortrag.</span></label>
+        </div>
+        <span class="fehlt" id="e-thema" data-fehler="thema"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">2</span> Wunschtermine</legend>
+        <p class="hilfe">Die nächsten zehn Werktage, Montag bis Freitag, 9:00 bis 13:00 Uhr, je 30 Minuten. Alle Zeiten in Berliner Zeit. Wählen Sie bis zu drei.</p>
+        <p class="hilfe" id="zone" hidden style="color:var(--ink)"><b>Ihre Zeitzone weicht ab.</b> Die Zeiten gelten für Berlin (MEZ bzw. MESZ).</p>
+        <noscript><p class="meldung info">Der Terminwähler braucht JavaScript. Schreiben Sie uns Ihre Wunschtermine (bis zu drei, Montag bis Freitag 9 bis 13 Uhr) an <a href="mailto:kontakt@neufound.ai?subject=Video-Call">kontakt@neufound.ai</a>.</p></noscript>
+        <div id="waehler" hidden>
+          <div class="tage" id="tage" role="group" aria-label="Tag wählen" data-fokus="termine"></div>
+          <p class="tagtitel" id="tagtitel"></p>
+          <div class="zeiten" id="zeiten" role="group" aria-labelledby="tagtitel"></div>
+        </div>
+        <span class="fehlt" id="e-termine" data-fehler="termine"></span>
+        <p class="hilfe" id="limit" role="status"></p>
+        <p class="hilfe">Liegt ein Wunschtermin am nächsten Werktag, bestätigen wir ihn nur, wenn die Einladung rechtzeitig bei Ihnen ist; sonst nehmen wir einen Ihrer anderen Wunschtermine.</p>
+      </fieldset>
+      </div>
+
+      <aside class="auswahl" aria-labelledby="ausw-h">
+        <h3 id="ausw-h">Ihre Wunschtermine</h3>
+        <p class="leer" id="leer">Noch kein Termin gewählt.</p>
+        <ol id="liste"></ol>
+      </aside>
+      </div>
+
+      <fieldset style="max-width:760px;margin-top:8px">
+        <legend><span class="n">3</span> Ihre Angaben</legend>
+        <div class="zeile2">
+        <div>
+          <label class="feld" for="name">Ihr Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <span class="fehlt" id="e-name" data-fehler="name"></span>
+        </div>
+        <div>
+          <label class="feld" for="firma">Firma bzw. Träger</label>
+          <input type="text" id="firma" name="firma" autocomplete="organization" required aria-describedby="e-firma">
+          <span class="fehlt" id="e-firma" data-fehler="firma"></span>
+        </div>
+        </div>
+        <div>
+          <label class="feld" for="email">E-Mail (dorthin geht die Einladung)</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="e-email">
+          <span class="fehlt" id="e-email" data-fehler="email"></span>
+        </div>
+        <label class="feld" for="anliegen" style="margin-top:12px">Worum soll es gehen? <span class="opt">(optional)</span></label>
+        <textarea id="anliegen" name="anliegen" maxlength="1500" aria-describedby="e-anliegen"></textarea>
+        <span class="fehlt" id="e-anliegen" data-fehler="anliegen"></span>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="haken" for="einwilligung"><input type="checkbox" id="einwilligung" name="einwilligung" required aria-describedby="e-einwilligung"><span>Ich bin einverstanden, dass die AINO Betriebsmedizin GmbH meine Angaben aus diesem Formular speichert und verwendet, um meine Anfrage zu beantworten und mir Terminvorschläge oder die Einladung zum Video-Call zu senden. Die Einwilligung kann ich jederzeit per E-Mail an kontakt@neufound.ai widerrufen. Einzelheiten stehen in der <a href="datenschutz.html#anfrage">Datenschutzerklärung, Abschnitt 5</a>.</span></label>
+          <span class="fehlt" id="e-einwilligung" data-fehler="einwilligung"></span>
+        <div class="senden">
+          <button type="submit" class="btn" id="senden">Termin anfragen</button>
+          <p class="note" style="margin-top:14px">Nur für Unternehmen, Bildungsträger und öffentliche Einrichtungen. Ihre Angaben verwenden wir nur für diese Anfrage (<a href="datenschutz.html#anfrage">Datenschutz, Abschnitt 5</a>).</p>
+        </div>
+      </fieldset>
+    </form>
+    <div id="erfolg" class="meldung ok" role="status" tabindex="-1" hidden>
+      <p><b>Danke, Ihre Anfrage ist da.</b> Die Einladung mit dem Link zum Video-Call folgt binnen eines Werktags an <span data-e-mail></span>.</p>
+      <p style="margin-bottom:4px">Ihre Wunschtermine:</p>
+      <ul data-e-termine style="margin:0 0 12px;padding-left:1.2em"></ul>
+      <p style="margin:0">Passt keiner mehr, antworten Sie einfach auf die Einladung.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="module">
+import { KONFIG } from "./konfig.js";
+import { werktage, zeiten, heuteBerlin, wochentag, kurzDE, datumDE, terminText, pruefeTermin, koerperTermin, themaAusSuche } from "./anfrage.js";
+import { abschicken } from "./formular.js";
+const $ = (id) => document.getElementById(id);
+const form = $("form");
+const tage = werktage(heuteBerlin(), 10, KONFIG.SPERRTAGE);
+let aktuell = tage[0];
+let gewaehlt = []; // {datum, zeit}
+const hat = (d, z) => gewaehlt.some((t) => t.datum === d && t.zeit === z);
+
+function zeichneTage() {
+  $("tage").replaceChildren(...tage.map((d) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(d === aktuell));
+    b.setAttribute("aria-label", wochentag(d) + " " + datumDE(d) + (gewaehlt.some((t) => t.datum === d) ? ", Termin gewählt" : ""));
+    if (gewaehlt.some((t) => t.datum === d)) b.className = "hat";
+    b.innerHTML = '<span class="wt"></span><span class="dt"></span>';
+    b.firstChild.textContent = wochentag(d); b.lastChild.textContent = kurzDE(d);
+    b.addEventListener("click", () => { aktuell = d; zeichne(); b.focus(); });
+    return b;
+  }));
+}
+function zeichneZeiten() {
+  $("tagtitel").textContent = wochentag(aktuell) + " " + datumDE(aktuell);
+  $("zeiten").replaceChildren(...zeiten().map((z) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = z; b.setAttribute("aria-pressed", String(hat(aktuell, z)));
+    b.setAttribute("aria-label", z + " Uhr");
+    b.addEventListener("click", () => {
+      $("limit").textContent = "";
+      if (hat(aktuell, z)) gewaehlt = gewaehlt.filter((t) => !(t.datum === aktuell && t.zeit === z));
+      else if (gewaehlt.length >= 3) { $("limit").textContent = "Höchstens drei Wunschtermine. Entfernen Sie einen, um einen anderen zu wählen."; return; }
+      else gewaehlt = [...gewaehlt, { datum: aktuell, zeit: z }].sort((a, c) => (a.datum + a.zeit).localeCompare(c.datum + c.zeit));
+      $("e-termine").textContent = "";
+      zeichne(); document.querySelectorAll("#zeiten button")[zeiten().indexOf(z)].focus();
+    });
+    return b;
+  }));
+}
+function zeichneListe() {
+  $("leer").hidden = gewaehlt.length > 0;
+  $("liste").replaceChildren(...gewaehlt.map((t, i) => {
+    const li = document.createElement("li");
+    const s = document.createElement("span"); s.textContent = (i + 1) + ". " + terminText(t);
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
+    x.setAttribute("aria-label", "Wunschtermin " + (i + 1) + " entfernen: " + terminText(t));
+    x.addEventListener("click", () => { gewaehlt = gewaehlt.filter((u) => u !== t); $("limit").textContent = ""; zeichne(); });
+    li.append(s, x); return li;
+  }));
+}
+function zeichne() { zeichneTage(); zeichneZeiten(); zeichneListe(); }
+zeichne();
+$("waehler").hidden = false;
+try { if (Intl.DateTimeFormat().resolvedOptions().timeZone !== "Europe/Berlin") $("zone").hidden = false; } catch { /* ohne Angabe */ }
+
+const t0 = themaAusSuche(location.search);
+if (t0) form.querySelector(`input[name=thema][value=${t0}]`).checked = true;
+
+const daten = () => ({
+  thema: (form.querySelector("input[name=thema]:checked") || {}).value || "",
+  termine: gewaehlt, name: form.elements.name.value, firma: form.elements.firma.value, email: form.elements.email.value,
+  anliegen: form.elements.anliegen.value, einwilligung: form.elements.einwilligung.checked,
+});
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  abschicken({
+    form, daten, pruefe: pruefeTermin, koerper: koerperTermin,
+    erfolg: $("erfolg"), meldung: $("meldung"), knopf: $("senden"), honigtopf: form.elements.website,
+    fuellErfolg: (f) => {
+      document.querySelector("[data-e-mail]").textContent = f.email.trim();
+      document.querySelector("[data-e-termine]").replaceChildren(...f.termine.map((t) => { const li = document.createElement("li"); li.textContent = terminText(t); return li; }));
+    },
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Neufound · AINO Betriebsmedizin GmbH, Berlin · Produkt und Marke: HCS Investment GmbH</span>
+    <span><a href="produkt.html">Produkt</a><a href="lehre.html">Lehre</a><a href="termin.html" data-termin="">Termin</a><a href="bestellen.html">Bestellen</a><a href="agb.html">AGB</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+<script type="module">import "./site.js";</script>
+</body>
+</html>
