@@ -1,0 +1,333 @@
+/* Neufound: gemeinsames Stilblatt für index, produkt, lehre, termin. Kein Build, keine Fremdschrift (IBM Plex liegt in fonts/). */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/IBMPlexSans-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ink:#1F2A37; --ink-2:#5B6675; --line:#D9DEE4; --paper:#FFFFFF; --paper-2:#F4F5F7;
+  --copper:#B8672E; --copper-2:#F3E4D8; --copper-dk:#9A5222; --copper-hell:#E3A877;
+  --gutter:16px; --maxw:1120px; --leiste:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55}
+img,svg{max-width:100%}
+a{color:var(--copper-dk)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.dunkel :focus-visible,footer :focus-visible,.leiste :focus-visible{outline-color:var(--copper-hell)}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.num,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-0.01em}
+p{margin:0 0 1em}
+.eyebrow{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--copper-dk);font-weight:600;margin:0 0 14px}
+.dunkel .eyebrow{color:var(--copper-hell)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--paper-2)}
+h2{font-size:clamp(26px,4.4vw,38px);font-weight:600;margin-bottom:14px;max-width:24ch}
+.lead{font-size:19px;color:var(--ink-2);max-width:60ch;margin-bottom:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:60}
+.skip:focus{top:8px}
+
+/* Kopf */
+header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:56px;height:auto;flex:none;display:block}
+.wm{font-size:28px;letter-spacing:-1.1px;line-height:1;display:block}
+.wm .neu{font-weight:300}.wm .found{font-weight:700}
+.desc{font-size:10px;letter-spacing:2.2px;color:var(--ink-2);font-weight:500;margin-top:4px;text-transform:uppercase;display:block}
+nav.haupt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 20px}
+nav.haupt a{display:inline-block;padding:6px 0;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+nav.haupt a:hover,nav.haupt a:focus-visible,nav.haupt a[aria-current]{border-bottom-color:var(--copper)}
+details.menue{display:none;position:relative}
+details.menue>summary{list-style:none;cursor:pointer;font-weight:600;font-size:15px;padding:10px 14px;border:2px solid var(--ink);min-height:44px;display:flex;align-items:center}
+details.menue>summary::-webkit-details-marker{display:none}
+details.menue>summary::after{content:" \25BE";margin-left:6px}
+details.menue[open]>summary{background:var(--ink);color:#fff}
+details.menue ul{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 6px);min-width:210px;background:#fff;border:2px solid var(--ink);box-shadow:0 0 0 1px #fff}
+details.menue li a{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:500}
+details.menue li a:hover,details.menue li a:focus-visible{background:var(--copper-2)}
+
+/* Aktionsleiste: Desktop rechts im Kopf, mobil fest am unteren Rand */
+.leiste{display:flex;gap:8px;flex:none}
+.leiste .a{position:relative}
+.leiste summary,.leiste .knopf{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font:inherit;font-size:15px;font-weight:600;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}
+.leiste summary::-webkit-details-marker{display:none}
+.leiste summary::after{content:" \25BE";margin-left:6px}
+.leiste .a[open] summary{background:var(--copper-dk);border-color:var(--copper-dk)}
+.leiste .knopf.zweit{background:#fff;color:var(--ink)}
+.leiste .knopf:hover,.leiste summary:hover{background:var(--copper-dk);border-color:var(--copper-dk);color:#fff}
+.leiste .a ul{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 6px);width:290px;background:#fff;border:2px solid var(--ink)}
+.leiste .a li a{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.leiste .a li a small{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
+.leiste .a li a:hover,.leiste .a li a:focus-visible{background:var(--copper-2)}
+
+/* Knöpfe */
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:2px;border:2px solid var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:center;line-height:1.3}
+.btn:hover,.btn:focus-visible{background:var(--copper-dk);border-color:var(--copper-dk);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover,.btn.ghost:focus-visible{color:#fff}
+.btn[disabled]{background:#7A8491;border-color:#7A8491;cursor:not-allowed}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+
+/* Einstieg */
+.hero{padding:56px 0 48px;border-top:0}
+.hero h1{font-size:clamp(32px,5.6vw,56px);font-weight:300;max-width:20ch;letter-spacing:-0.025em}
+.hero h1 b{font-weight:700}
+.hero .unter{font-size:19px;color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+.hero.sub1 h1{max-width:22ch}
+.hero .body{max-width:60ch;color:var(--ink-2);font-size:18px;margin-top:20px}
+.hero .kern{font-size:clamp(20px,3vw,26px);font-weight:500;margin:22px 0 0}
+.hero .kern span{border-bottom:3px solid var(--copper)}
+
+/* Türen */
+.tueren{display:grid;grid-template-columns:1fr;gap:24px;margin-top:36px}
+.tuer{border-top:2px solid var(--ink);background:var(--paper-2);padding:24px 24px 28px;display:flex;flex-direction:column;scroll-margin-top:90px}
+.tuer .kz{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:1.6px;color:var(--copper-dk);font-weight:500;margin-bottom:12px}
+.tuer h2{font-size:clamp(26px,3.6vw,36px);font-weight:600;margin-bottom:12px;max-width:none}
+.tuer p{color:var(--ink-2)}
+.tuer ul{list-style:none;margin:8px 0 22px;padding:0}
+.tuer li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.tuer li:last-child{border-bottom:1px solid var(--line)}
+.tuer .knoepfe{margin-top:auto}
+.tuer .mehr{margin:16px 0 0;font-weight:600}
+.umschalter{display:none}
+
+/* Messleiste */
+.messleiste{background:var(--ink);color:#fff;position:relative;overflow:hidden;border-top:0}
+.messleiste .wrap{position:relative}
+.messleiste .linse{position:absolute;right:-60px;top:-70px;width:420px;opacity:.08;pointer-events:none}
+.messleiste h2{color:#fff;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600;margin:0 0 18px;max-width:none;color:var(--copper-hell)}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.kpi{background:rgba(255,255,255,.06);color:#fff;padding:18px 16px;border-bottom:4px solid var(--copper)}
+.kpi:last-child:nth-child(odd){grid-column:1/-1}
+.kpi .v{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:500;line-height:1.1}
+.kpi .t{font-size:14px;color:#C9D0D8;margin-top:6px}
+.messleiste .fuss{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#C9D0D8;margin:18px 0 0;max-width:none}
+
+/* Zweispaltig: Produkt links, Lehre rechts */
+.zwei{display:grid;grid-template-columns:1fr;gap:0}
+.spalte{padding:0 0 32px}
+.spalte .kz{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:1.6px;color:var(--copper-dk);font-weight:500;margin:0 0 10px;border-top:2px solid var(--ink);padding-top:12px}
+.spalte ul.punkte{list-style:none;margin:0 0 18px;padding:0}
+.spalte ul.punkte li{padding:12px 0;border-top:1px solid var(--line)}
+.spalte ul.punkte li:last-child{border-bottom:1px solid var(--line)}
+.spalte ul.punkte b{font-weight:600}
+.spalte p.satz{margin:0 0 18px}
+.spalte .mehr{margin:0}
+.spalte .mehr a{font-weight:600}
+.spalte .knoepfe{margin-top:4px}
+
+/* Karten, Schritte, Grundsätze */
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--copper);padding:24px 22px}
+.card h3{font-size:22px;font-weight:600;margin-bottom:4px}
+.card h3 span{font-weight:300}
+.card .tag{font-size:14px;color:var(--ink-2);margin-bottom:14px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+.card li b{font-weight:600}
+.card li span{color:var(--ink-2)}
+.card .kz{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper-dk);font-weight:500;margin-bottom:6px}
+.card .danach{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin:14px 0 4px}
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
+.step{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:0 12px}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--copper-dk);font-size:26px;font-weight:500;line-height:1.1}
+.step h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.step p{color:var(--ink-2);margin:0}
+.step .src{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink);background:var(--copper-2);display:inline-block;padding:2px 8px;margin-top:10px}
+.principles{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.principles li{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.principles b{font-size:22px;font-weight:600}
+.principles span{color:var(--ink-2);max-width:62ch}
+.case{max-width:70ch;color:var(--ink);margin-bottom:28px}
+.table-wrap{margin:28px 0 8px;overflow-x:auto}
+.rowtab{width:100%;border-collapse:collapse;font-size:16px}
+.rowtab th,.rowtab td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.rowtab th{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.rowtab td.num{white-space:nowrap}
+.note{font-size:15px;color:var(--ink-2);max-width:66ch}
+.kpis.hell{grid-template-columns:minmax(0,1fr)}
+.kpis.hell .kpi{background:var(--ink)}
+.kpis.hell .kpi .v{font-size:clamp(26px,6vw,34px)}
+.who{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;margin:28px 0 0;padding:0}
+.who li{border:1px solid var(--line);padding:18px 20px;background:#fff}
+.who b{display:block;font-size:18px;font-weight:600;margin-bottom:4px}
+.who span{color:var(--ink-2);font-size:16px}
+
+/* Tabellen */
+.price{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+.price th,.price td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.price thead th{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#fff;background:var(--ink);font-weight:600}
+.price td.v{font-family:"IBM Plex Mono",monospace;font-weight:500;white-space:nowrap}
+.price td.d{color:var(--ink-2)}
+.price tr.grp th{background:var(--copper-2);color:var(--ink);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;padding:8px 14px}
+.price-note{margin-top:16px}
+.fahrplan td:first-child,.fahrplan th[scope=row]{font-weight:600}
+
+/* Themen, Dozent */
+.themen{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+.liste{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.liste li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.liste b{font-size:19px;font-weight:600}
+.liste span{color:var(--ink-2);max-width:66ch}
+.dozent{display:grid;grid-template-columns:1fr;gap:28px}
+.stationen{list-style:none;margin:0;padding:0;font-size:15px}
+.stationen li{padding:10px 0;border-top:1px solid var(--line)}
+.stationen li:last-child{border-bottom:1px solid var(--line)}
+.stationen b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;display:block;color:var(--copper-dk)}
+.querverweis{border-left:4px solid var(--copper);background:var(--copper-2);padding:16px 20px;margin:0;font-weight:500}
+
+/* Termin-Block, Kontakt */
+.terminblock{background:var(--paper-2)}
+.contact{display:grid;gap:20px;grid-template-columns:1fr}
+.contact .mail{font-family:"IBM Plex Mono",monospace;font-size:clamp(18px,4.6vw,26px);font-weight:500;overflow-wrap:anywhere}
+.contact .mail a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--copper)}
+.imprint{font-size:15px;color:var(--ink-2)}
+.imprint b{color:var(--ink);font-weight:600}
+
+/* Formulare */
+form.f{max-width:760px}
+fieldset{border:0;margin:0 0 32px;padding:0;min-width:0}
+legend{padding:0;margin:0 0 12px;font-size:20px;font-weight:600;display:flex;gap:12px;align-items:baseline}
+legend .n{font-family:"IBM Plex Mono",monospace;color:var(--copper-dk);font-weight:500}
+label.feld{display:block;font-size:15px;font-weight:500;margin:0 0 4px}
+label.feld .opt{color:var(--ink-2);font-weight:400}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=number],.f select,.f textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 12px;min-height:46px;margin:0 0 4px;border-radius:0}
+.f textarea{min-height:120px;resize:vertical}
+.f .zeile2{display:grid;grid-template-columns:1fr;gap:0 16px}
+.hilfe{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+.fehlt{display:block;font-size:14px;color:#B42318;font-weight:500;margin:0 0 12px;min-height:0}
+.fehlt:empty{display:none}
+.f [aria-invalid=true]{border-color:#B42318}
+.wahl{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 8px}
+.wahl label{display:block;border:2px solid var(--ink);padding:14px 16px;cursor:pointer;background:#fff;position:relative}
+.wahl label b{display:block;font-size:19px}
+.wahl label span{font-size:15px;color:var(--ink-2)}
+.wahl input{position:absolute;opacity:0;pointer-events:none}
+.wahl input:checked+label,.wahl label:has(input:checked){border-color:var(--copper);background:var(--copper-2);box-shadow:inset 0 0 0 1px var(--copper)}
+.wahl label:has(input:checked) b::before{content:"\2713\00a0"}
+.wahl label:has(input:focus-visible){outline:2px solid var(--copper);outline-offset:2px}
+.haken{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:0 0 10px;padding:6px 0;cursor:pointer}
+.haken input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--copper-dk)}
+.themenwahl{display:grid;grid-template-columns:1fr;gap:0 24px;margin:0 0 8px}
+.meldung{padding:14px 18px;margin:0 0 16px;font-size:16px;border-left:4px solid #B42318;background:#FDECEA;color:#7A1A12}
+.meldung.ok{border-left-color:#1B7F4B;background:#E8F5EE;color:#0E4D2C}
+.meldung.info{border-left-color:var(--copper);background:var(--copper-2);color:var(--ink)}
+.meldung:focus{outline:2px solid var(--copper);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.senden{margin-top:8px}
+.senden .btn{width:100%;padding:16px;font-size:17px}
+
+/* Terminwähler */
+.tage{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.tage button{flex:none;scroll-snap-align:start;width:76px;min-height:64px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;cursor:pointer;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tage button .wt{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600}
+.tage button .dt{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:500}
+.tage button[aria-pressed=true]{border-color:var(--copper);background:var(--copper-2);box-shadow:inset 0 0 0 1px var(--copper)}
+.tage button.hat::after{content:"\2713";font-size:12px;color:var(--copper-dk);font-weight:700}
+.zeiten{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 12px}
+.zeiten button{min-height:46px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:16px;cursor:pointer}
+.zeiten button[aria-pressed=true]{border-color:var(--copper);background:var(--copper-2);box-shadow:inset 0 0 0 1px var(--copper);font-weight:500}
+.zeiten button[aria-pressed=true]::before{content:"\2713\00a0"}
+.zeiten button:disabled{color:#7A8491;border-color:var(--line);cursor:not-allowed}
+.tagtitel{font-weight:600;margin:4px 0 6px}
+.auswahl{border:1px solid var(--line);background:var(--paper-2);padding:14px 16px;margin:8px 0 12px}
+.auswahl h3{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin:0 0 6px}
+.auswahl ol{margin:0;padding:0;list-style:none;counter-reset:w}
+.auswahl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:15px}
+.auswahl li button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:#fff;font-size:20px;cursor:pointer;line-height:1}
+.auswahl .leer{color:var(--ink-2);font-size:15px;margin:0}
+
+/* Fuß */
+footer{background:var(--ink);color:#C9D0D8;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}
+
+/* Rechtsseiten im Seitenstil (agb.html nutzt recht.css) */
+
+@media (min-width:700px){
+  :root{--gutter:24px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .themen{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .kpi{padding:22px 18px}
+  .kpi:last-child:nth-child(odd){grid-column:auto}
+  .kpi .v{font-size:clamp(22px,2.8vw,32px)}
+  .kpis.hell{grid-template-columns:repeat(3,1fr)}
+  .who{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{padding:24px 24px 24px 0}
+  .step:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+  .principles li{grid-template-columns:minmax(220px,1fr) 2fr;gap:24px;align-items:baseline}
+  .contact{grid-template-columns:1.2fr 1fr}
+  .tueren{grid-template-columns:1fr 1fr}
+  .zwei{grid-template-columns:1fr 1fr}
+  .zwei .spalte{padding-right:32px}
+  .zwei .spalte+.spalte{padding-right:0;padding-left:32px;border-left:1px solid var(--line)}
+  .zwei .spalte .knoepfe,.zwei .spalte .mehr:last-child{margin-top:4px}
+  section{padding:84px 0}
+  .brand svg{width:64px}
+  .dozent{grid-template-columns:1.3fr 1fr;gap:48px}
+  .f .zeile2{grid-template-columns:1fr 1fr}
+  .wahl{grid-template-columns:1fr 1fr}
+  .zeiten{grid-template-columns:repeat(4,1fr)}
+  .themenwahl{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  .who{grid-template-columns:repeat(4,1fr)}
+  .termin-raster{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
+  .termin-raster .auswahl{position:sticky;top:96px;margin:0}
+}
+@media (max-width:899px){
+  /* Aktionsleiste unten, fest */
+  body.mit-leiste{padding-bottom:calc(var(--leiste) + 8px + env(safe-area-inset-bottom,0px))}
+  .leiste{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:0;background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--leiste) + env(safe-area-inset-bottom,0px))}
+  .leiste>.a,.leiste>.knopf{flex:1 1 50%;min-width:0}
+  .leiste summary,.leiste .knopf,.leiste .knopf.zweit{height:var(--leiste);width:100%;border:0;background:var(--ink);color:#fff;font-size:16px}
+  .leiste .knopf{border-left:2px solid var(--copper-hell)}
+  .leiste .knopf.zweit{background:var(--ink)}
+  .leiste .a ul{top:auto;bottom:100%;left:0;right:auto;width:min(100vw,340px);border-width:2px 2px 0 0}
+  nav.haupt{display:none}
+  details.menue{display:block}
+  .top .wrap{flex-wrap:nowrap}
+  .leiste .a[open] summary{background:var(--copper-dk)}
+}
+@media (max-width:699px){
+  .umschalter{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .umschalter a{flex:1;text-align:center;padding:12px 8px;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;font-size:15px;border-right:1px solid var(--line)}
+  .umschalter a:last-child{border-right:0}
+  .umschalter a:hover,.umschalter a:focus-visible{background:var(--copper-2)}
+  .umschalter .kz{font-family:"IBM Plex Mono",monospace;color:var(--copper-dk);margin-right:6px;font-weight:500}
+  .tuer{min-height:0}
+  .price thead{display:none}
+  .price,.price tbody,.price tr,.price th,.price td{display:block;width:100%}
+  .price tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .price tr.grp{padding:0;border:0}
+  .price td,.price th{border:0;padding:2px 14px}
+  .price td.v{padding-top:0}
+  .fahrplan td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+  .fahrplan td{padding:6px 14px 2px}
+  .fahrplan tr{margin-bottom:12px;border:1px solid var(--line);padding:8px 0;background:#fff}
+  .rowtab td.num{white-space:normal}
+  .zwei .spalte+.spalte{border-top:0}
+  .hero{padding:40px 0 36px}
+  .btn{width:100%}
+  .knoepfe{flex-direction:column}
+  .messleiste .linse{width:300px;right:-90px}
+}
+@media (max-width:480px){
+  .wm{font-size:24px}
+  .brand svg{width:46px}
+  .desc{letter-spacing:1.6px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:899px){.leiste .lang{display:none}}
+@media (min-width:700px) and (max-width:1100px){.kpi .v{font-size:20px}}
+.kpi .v{white-space:nowrap}
+.tage button{width:84px}
+.tage button .dt{font-size:16px}
+
+.f input,.f textarea,.f select{max-width:100%}
+.kpis.lehre{margin-top:0}
