@@ -11,9 +11,9 @@ const text = Object.fromEntries(seiten.map((f) => [f, readFileSync(join(wurzel, 
 const alle = Object.values(text).join('\n');
 const zaehle = (re) => (alle.match(re) || []).length;
 
-test('zehn Seiten vorhanden', () => {
-  assert.equal(seiten.length, 10);
-  for (const f of ['index', 'produkt', 'lehre', 'termin', 'agb', 'bestellen', 'bedingungen', 'danke', 'datenschutz', 'impressum']) assert.ok(seiten.includes(f + '.html'), f);
+test('elf Seiten vorhanden', () => {
+  assert.equal(seiten.length, 11);
+  for (const f of ['index', 'produkt', 'lehre', 'termin', 'agb', 'bestellen', 'bedingungen', 'danke', 'datenschutz', 'impressum', '404']) assert.ok(seiten.includes(f + '.html'), f);
 });
 test('Einrichtung 1.900 mindestens einmal', () => assert.ok(zaehle(/1\.900/g) >= 1));
 for (const p of ['490', '129', '79', '29'])
@@ -43,7 +43,7 @@ test('lokale Anker gültig', () => {
 });
 test('keine Cookies, keine Fremd-Skripte', () => assert.equal(zaehle(/<script[^>]+src=|document\.cookie/g), 0));
 test('keine Fremdhosts in Skript, Stil, Bild', () => {
-  for (const [f, t] of Object.entries(text)) assert.doesNotMatch(t, /<(script|link|img|iframe)[^>]+(src|href)="https?:\/\//i, f);
+  for (const [f, t] of Object.entries(text)) assert.doesNotMatch(t.replace(/<link rel="canonical"[^>]*>/g, ''), /<(script|link|img|iframe)[^>]+(src|href)="https?:\/\//i, f);
 });
 test('alle internen Links zeigen auf vorhandene Dateien und Anker', () => {
   for (const [f, t] of Object.entries(text))
@@ -69,7 +69,7 @@ test('Aktionsleiste auf index, produkt, lehre mit Anmelden-Menü und Video-Call'
 });
 test('Zahlen und Preise auf den richtigen Seiten', () => {
   for (const z of ['524', '89', '4.700', '655', '1,1 Mio']) assert.ok(text['index.html'].includes(z), z);
-  for (const z of ['13 Jahre', 'bis 50', 'rund 30 Beschäftigte']) assert.ok(text['lehre.html'].includes(z), z);
+  for (const z of ['13 Jahre', 'bis 50', '30 Mitarbeitenden']) assert.ok(text['lehre.html'].includes(z), z);
   for (const z of ['490 €', '129 €', '79 €', '29 €', '1.900']) assert.ok(text['produkt.html'].includes(z), z);
 });
 test('keine Bilder; einziges SVG ist die Linse', () => {
@@ -95,4 +95,31 @@ test('Formulare: Pflichtfelder mit Label, Honigtopf, Einwilligung mit Link auf A
 test('BUCHUNG_URL leer oder ihr Host steht in datenschutz.html', async () => {
   const { KONFIG } = await import('../konfig.js');
   if (KONFIG.BUCHUNG_URL) assert.ok(text['datenschutz.html'].includes(new URL(KONFIG.BUCHUNG_URL).hostname));
+});
+
+test('Ausscheiden und Referenzfall nicht erkennbar: kein Enddatum, keine Verknüpfung, kein Stellenabbau', () => {
+  assert.doesNotMatch(text['lehre.html'], /2022 bis 2026|Berliner Projektentwickler|rund 30 Beschäftigte|herangeführt und geschult habe/);
+  assert.doesNotMatch(text['produkt.html'], /−10 FTE|zehn Vollzeitstellen|Berliner Projektentwickler/);
+  assert.match(text['lehre.html'], /seit 2022/);
+});
+test('Formulare ohne JavaScript: versteckt, kein GET, noscript-Hinweis', () => {
+  for (const f of ['termin.html', 'lehre.html']) {
+    assert.match(text[f], /<form class="f" id="form" novalidate hidden method="post" action="mailto:kontakt@neufound\.ai"/, f);
+    assert.match(text[f], /<noscript>[\s\S]*kontakt@neufound\.ai/, f);
+    assert.match(text[f], /form\.hidden = false/, f);
+    assert.match(text[f], /id="unternehmer"[^>]*required/, f);
+  }
+});
+test('Aussagen zur Einwilligung: Vormerk-Zweck in Formular und Datenschutz', () => {
+  for (const f of ['termin.html', 'lehre.html']) assert.match(text[f], /mich über Termine zu meinem angefragten Thema zu informieren/, f);
+  assert.match(text['datenschutz.html'], /Google Workspace/);
+  assert.doesNotMatch(alle, /bei uns vor Ort|Nachweis der KI-Kompetenz|wer sich hier vormerkt/);
+});
+test('Kopf: canonical und Symbol auf indexierbaren Seiten; 404.html noindex', () => {
+  for (const f of ['index.html', 'lehre.html', 'produkt.html']) { assert.match(text[f], /rel="canonical"/, f); assert.match(text[f], /rel="icon"/, f); }
+  assert.match(text['404.html'], /noindex/);
+});
+test('termin.html und agb.html führen zu beiden Angeboten', () => {
+  assert.match(text['termin.html'], /href="bestellen\.html"/); assert.match(text['termin.html'], /href="lehre\.html#anfragen"/);
+  assert.match(text['agb.html'], /href="bestellen\.html"/); assert.match(text['agb.html'], /href="termin\.html"/);
 });

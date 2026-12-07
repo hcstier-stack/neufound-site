@@ -13,5 +13,5 @@ export const KONFIG = {
   FASSUNG: { agb: "", avv: "", bestellschein: "" },
   LEAD_URL: "https://parlvnbghyzktutrarza.supabase.co/functions/v1/lead-eingang",
   BUCHUNG_URL: "",
-  SPERRTAGE: ["2026-12-24", "2026-12-31"],
+  SPERRTAGE: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31"],
 };

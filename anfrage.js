@@ -3,7 +3,7 @@
 // sondern nur durch sende() nach einem Klick auf den Absenden-Knopf (und nicht in der Vorschau, siehe vorschauModus).
 
 export const MAIL = "kontakt@neufound.ai";
-export const EINWILLIGUNG_FASSUNG = "lead-2026-12";
+export const EINWILLIGUNG_FASSUNG = "lead-2026-12b";
 export const FORMATE = {
   training: "Inhouse-Training",
   seminarplatz: "Platz in einem offenen Seminar",
@@ -19,7 +19,7 @@ export const THEMEN = {
   T6: "KI-geführte Veranstaltungs-Automation",
   offen: "Noch offen",
 };
-export const ORTE = { vorort: "bei uns vor Ort", berlin: "in Berlin", online: "live online", offen: "noch offen" };
+export const ORTE = { vorort: "bei Ihnen vor Ort", berlin: "in Berlin", online: "live online", offen: "noch offen" };
 export const THEMA_TERMIN = { produkt: "Produkt", lehre: "Lehre" };
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -107,6 +107,7 @@ function pruefeGemeinsam(f, maxAnliegen) {
   if (!EMAIL.test(mail) || mail.length > 254) return fehler("email", "Die E-Mail-Adresse ist ungültig.");
   if (kurz(f.telefon) && !TELEFON.test(kurz(f.telefon))) return fehler("telefon", "Die Telefonnummer ist ungültig.");
   if (kurz(f.anliegen).length > maxAnliegen) return fehler("anliegen", `Bitte höchstens ${maxAnliegen.toLocaleString("de-DE")} Zeichen.`);
+  if (f.unternehmer !== true) return fehler("unternehmer", "Bitte bestätigen Sie, dass Sie als Unternehmer handeln.");
   if (f.einwilligung !== true) return fehler("einwilligung", "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.");
   return null;
 }
@@ -144,6 +145,7 @@ export function nachrichtTermin(f) {
     "Wunschtermine (Europe/Berlin):",
     ...f.termine.map((t, i) => `${i + 1}. ${terminText(t)} | ${isoBerlin(t.datum, t.zeit)}`),
     `Anliegen: ${kurz(f.anliegen) || "-"}`,
+    "Unternehmer (§ 14 BGB): ja",
     "Seite: /termin.html",
   ];
   return rund(zeilen.join("\n"));
@@ -159,6 +161,7 @@ export function nachrichtLehre(f) {
     `Zeitraum: ${kurz(f.zeitraum) || "-"}`,
     `Ort: ${f.ort ? ORTE[f.ort] : "-"}`,
     `Anliegen: ${kurz(f.anliegen) || "-"}`,
+    "Unternehmer (§ 14 BGB): ja",
     "Seite: /lehre.html",
   ];
   return rund(zeilen.join("\n"));
@@ -241,4 +244,4 @@ export function themaAusSuche(suche) {
 }
 
 /** Einwilligungstext beider Formulare (Wortlaut der Fassung EINWILLIGUNG_FASSUNG); die Seiten tragen ihn als HTML mit Link. */
-export const EINWILLIGUNG_TEXT = "Ich bin einverstanden, dass die AINO Betriebsmedizin GmbH meine Angaben aus diesem Formular speichert und verwendet, um meine Anfrage zu beantworten und mir Terminvorschläge oder die Einladung zum Video-Call zu senden. Die Einwilligung kann ich jederzeit per E-Mail an kontakt@neufound.ai widerrufen. Einzelheiten stehen in der Datenschutzerklärung, Abschnitt 5.";
+export const EINWILLIGUNG_TEXT = "Ich bin einverstanden, dass die AINO Betriebsmedizin GmbH meine Angaben aus diesem Formular speichert und verwendet, um meine Anfrage zu beantworten, mir Terminvorschläge oder die Einladung zum Video-Call zu senden und mich über Termine zu meinem angefragten Thema zu informieren. Die Einwilligung kann ich jederzeit per E-Mail an kontakt@neufound.ai widerrufen. Einzelheiten stehen in der Datenschutzerklärung, Abschnitt 5.";

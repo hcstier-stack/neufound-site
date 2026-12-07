@@ -9,8 +9,8 @@ import {
 import { KONFIG } from '../konfig.js';
 
 const T = [{ datum: '2026-12-09', zeit: '09:30' }, { datum: '2026-12-10', zeit: '11:00' }, { datum: '2026-12-14', zeit: '12:30' }];
-const FT = { thema: 'lehre', termine: T, name: 'Erika Muster', firma: 'Beispiel GmbH', email: 'erika@beispiel.example', anliegen: '', einwilligung: true };
-const FL = { format: 'training', themen: ['T1', 'T3'], personen: '12', zeitraum: 'Februar 2027', ort: 'online', name: 'Erika Muster', firma: 'Beispiel GmbH', email: 'erika@beispiel.example', telefon: '+49 30 1234', anliegen: 'Hallo', einwilligung: true };
+const FT = { thema: 'lehre', termine: T, name: 'Erika Muster', firma: 'Beispiel GmbH', email: 'erika@beispiel.example', anliegen: '', unternehmer: true, einwilligung: true };
+const FL = { format: 'training', themen: ['T1', 'T3'], personen: '12', zeitraum: 'Februar 2027', ort: 'online', name: 'Erika Muster', firma: 'Beispiel GmbH', email: 'erika@beispiel.example', telefon: '+49 30 1234', anliegen: 'Hallo', unternehmer: true, einwilligung: true };
 const SPERR = ['2026-12-24', '2026-12-31'];
 
 test('A12 werktage ab 07.12.2026', () => assert.deepEqual(werktage('2026-12-07', 10, SPERR),
@@ -110,4 +110,10 @@ test('A19 Gegentest: beide Körper bestehen eingabePruefen der echten Funktion',
   assert.equal(m.eingabePruefen(koerperTermin(FT)).ok, true);
   assert.equal(m.eingabePruefen(koerperTermin({ ...FT, thema: 'produkt' }, 'https://www.example.org/')).ok, true);
   assert.equal(m.eingabePruefen(koerperLehre(FL)).ok, true);
+});
+
+test('Unternehmer-Bestätigung ist Pflicht', () => {
+  assert.equal(pruefeTermin({ ...FT, unternehmer: false }).feld, 'unternehmer');
+  assert.equal(pruefeLehre({ ...FL, unternehmer: undefined }).fehler, 'Bitte bestätigen Sie, dass Sie als Unternehmer handeln.');
+  assert.match(nachrichtLehre(FL), /Unternehmer \(§ 14 BGB\): ja/);
 });

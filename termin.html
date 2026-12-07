@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Hans Stier">
 <meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="Video-Call mit Neufound anfragen: 30 Minuten, Thema wählen, bis zu drei Wunschtermine aus den nächsten zehn Werktagen.">
 <title>Video-Call anfragen – Neufound</title>
 <link rel="stylesheet" href="site.css">
@@ -53,14 +54,16 @@
   <div class="wrap">
     <p class="eyebrow">Video-Call · 30 Minuten</p>
     <h1>Termin anfragen.</h1>
-    <p class="body">Wählen Sie Thema und bis zu drei Wunschtermine. Wir bestätigen einen davon und senden Ihnen binnen eines Werktags die Einladung mit dem Link zum Video-Call.</p>
+    <p class="body">Wählen Sie Thema und bis zu drei Wunschtermine. Wir bestätigen einen davon und senden Ihnen in der Regel binnen eines Werktags die Einladung mit dem Link zum Video-Call.</p>
+    <p class="querverweis" style="margin-top:16px">Lieber direkt starten? <a href="bestellen.html">Organisation anmelden</a> · <a href="lehre.html#anfragen">Training oder Seminarplatz anfragen</a></p>
   </div>
 </section>
 
 <section style="border-top:0;padding-top:24px">
   <div class="wrap">
     <div id="meldung" class="meldung" role="alert" tabindex="-1" hidden></div>
-    <form class="f" id="form" novalidate style="max-width:none">
+    <noscript><p class="meldung info">Das Formular braucht JavaScript. Schreiben Sie uns Ihre Wunschtermine (bis zu drei, Montag bis Freitag 9 bis 13 Uhr) an <a href="mailto:kontakt@neufound.ai?subject=Video-Call">kontakt@neufound.ai</a>.</p></noscript>
+    <form class="f" id="form" novalidate hidden method="post" action="mailto:kontakt@neufound.ai" enctype="text/plain" style="max-width:none">
       <div class="termin-raster">
       <div>
       <fieldset>
@@ -119,7 +122,9 @@
         <textarea id="anliegen" name="anliegen" maxlength="1500" aria-describedby="e-anliegen"></textarea>
         <span class="fehlt" id="e-anliegen" data-fehler="anliegen"></span>
         <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <label class="haken" for="einwilligung"><input type="checkbox" id="einwilligung" name="einwilligung" required aria-describedby="e-einwilligung"><span>Ich bin einverstanden, dass die AINO Betriebsmedizin GmbH meine Angaben aus diesem Formular speichert und verwendet, um meine Anfrage zu beantworten und mir Terminvorschläge oder die Einladung zum Video-Call zu senden. Die Einwilligung kann ich jederzeit per E-Mail an kontakt@neufound.ai widerrufen. Einzelheiten stehen in der <a href="datenschutz.html#anfrage">Datenschutzerklärung, Abschnitt 5</a>.</span></label>
+        <label class="haken" for="unternehmer"><input type="checkbox" id="unternehmer" name="unternehmer" required aria-describedby="e-unternehmer"><span>Ich handle in Ausübung meiner gewerblichen oder selbständigen Tätigkeit (Unternehmer, § 14 BGB).</span></label>
+        <span class="fehlt" id="e-unternehmer" data-fehler="unternehmer"></span>
+        <label class="haken" for="einwilligung"><input type="checkbox" id="einwilligung" name="einwilligung" required aria-describedby="e-einwilligung"><span>Ich bin einverstanden, dass die AINO Betriebsmedizin GmbH meine Angaben aus diesem Formular speichert und verwendet, um meine Anfrage zu beantworten, mir Terminvorschläge oder die Einladung zum Video-Call zu senden und mich über Termine zu meinem angefragten Thema zu informieren. Die Einwilligung kann ich jederzeit per E-Mail an kontakt@neufound.ai widerrufen. Einzelheiten stehen in der <a href="datenschutz.html#anfrage">Datenschutzerklärung, Abschnitt 5</a>.</span></label>
           <span class="fehlt" id="e-einwilligung" data-fehler="einwilligung"></span>
         <div class="senden">
           <button type="submit" class="btn" id="senden">Termin anfragen</button>
@@ -128,7 +133,7 @@
       </fieldset>
     </form>
     <div id="erfolg" class="meldung ok" role="status" tabindex="-1" hidden>
-      <p><b>Danke, Ihre Anfrage ist da.</b> Die Einladung mit dem Link zum Video-Call folgt binnen eines Werktags an <span data-e-mail></span>.</p>
+      <p><b>Danke, Ihre Anfrage ist da.</b> Die Einladung mit dem Link zum Video-Call folgt in der Regel binnen eines Werktags an <span data-e-mail></span>.</p>
       <p style="margin-bottom:4px">Ihre Wunschtermine:</p>
       <ul data-e-termine style="margin:0 0 12px;padding-left:1.2em"></ul>
       <p style="margin:0">Passt keiner mehr, antworten Sie einfach auf die Einladung.</p>
@@ -144,6 +149,7 @@ import { werktage, zeiten, heuteBerlin, wochentag, kurzDE, datumDE, terminText, 
 import { abschicken } from "./formular.js";
 const $ = (id) => document.getElementById(id);
 const form = $("form");
+form.hidden = false;
 const tage = werktage(heuteBerlin(), 10, KONFIG.SPERRTAGE);
 let aktuell = tage[0];
 let gewaehlt = []; // {datum, zeit}
@@ -200,7 +206,7 @@ if (t0) form.querySelector(`input[name=thema][value=${t0}]`).checked = true;
 const daten = () => ({
   thema: (form.querySelector("input[name=thema]:checked") || {}).value || "",
   termine: gewaehlt, name: form.elements.name.value, firma: form.elements.firma.value, email: form.elements.email.value,
-  anliegen: form.elements.anliegen.value, einwilligung: form.elements.einwilligung.checked,
+  anliegen: form.elements.anliegen.value, unternehmer: form.elements.unternehmer.checked, einwilligung: form.elements.einwilligung.checked,
 });
 form.addEventListener("submit", (e) => {
   e.preventDefault();

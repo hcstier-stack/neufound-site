@@ -1,7 +1,7 @@
 // DOM-Teil der Formulare termin.html und lehre.html. Gesendet wird nur beim Klick auf den Absenden-Knopf,
 // nie beim Laden, und nie in der Vorschau (Datei oder lokaler Rechner): dann erscheint nur ein Hinweis.
 import { KONFIG } from "./konfig.js";
-import { sende, antwort, mailtoFallback, vorschauModus } from "./anfrage.js";
+import { sende, antwort, mailtoFallback, vorschauModus, heuteBerlin } from "./anfrage.js";
 
 export function loescheFehler(form) {
   for (const e of form.querySelectorAll("[data-fehler]")) e.textContent = "";
@@ -37,6 +37,7 @@ export async function abschicken(o, fetchFn = (...a) => fetch(...a)) {
   zeigeFehler(o.form, g);
   if (!g.ok) { meldung(o.meldung, "fehler", "Bitte prüfen Sie Ihre Angaben: " + g.fehler); o.meldung.focus(); return; }
   o.meldung.hidden = true;
+  if (Array.isArray(f.termine) && f.termine.some((x) => x.datum <= heuteBerlin())) { meldung(o.meldung, "fehler", "Ein Wunschtermin liegt in der Vergangenheit, bitte wählen Sie neu."); return; }
   const fertig = () => { o.form.hidden = true; if (o.fuellErfolg) o.fuellErfolg(f); o.erfolg.hidden = false; o.erfolg.focus(); };
   if (o.honigtopf && o.honigtopf.value.trim() !== "") { fertig(); return; } // Bot: scheinbar angenommen, nichts gesendet
   if (vorschauModus(location)) {
@@ -51,11 +52,16 @@ export async function abschicken(o, fetchFn = (...a) => fetch(...a)) {
   };
   if (!KONFIG.LEAD_URL) { ausweg("Die Anfrage konnte gerade nicht übermittelt werden. Ihre Angaben gehen nicht verloren: Senden Sie sie mit einem Klick per E-Mail."); return; }
   o.knopf.disabled = true; const alt = o.knopf.textContent; o.knopf.textContent = "Wird gesendet …";
-  const r = await sende(fetchFn, KONFIG.LEAD_URL, o.koerper(f, document.referrer));
-  o.knopf.disabled = false; o.knopf.textContent = alt;
-  const a = antwort(r);
-  if (a.art === "ok") fertig();
-  else if (a.art === "pruefen") meldung(o.meldung, "fehler", "Bitte prüfen Sie Ihre Angaben. " + a.text);
-  else if (a.art === "drossel") meldung(o.meldung, "fehler", a.text);
-  else ausweg(a.text);
+  try {
+    const r = await sende(fetchFn, KONFIG.LEAD_URL, o.koerper(f, document.referrer));
+    const a = antwort(r);
+    if (a.art === "ok") fertig();
+    else if (a.art === "pruefen") meldung(o.meldung, "fehler", "Bitte prüfen Sie Ihre Angaben. " + a.text);
+    else if (a.art === "drossel") meldung(o.meldung, "fehler", a.text);
+    else ausweg(a.text);
+  } catch {
+    ausweg("Die Anfrage konnte gerade nicht übermittelt werden. Ihre Angaben gehen nicht verloren: Senden Sie sie mit einem Klick per E-Mail.");
+  } finally {
+    o.knopf.disabled = false; o.knopf.textContent = alt;
+  }
 }
